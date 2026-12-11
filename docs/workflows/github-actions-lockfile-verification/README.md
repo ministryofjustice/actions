@@ -3,7 +3,7 @@
 > [!WARNING]
 > This workflow is experimental and only works with public repositories
 >
-> https://github.com/github/gh-actions-lock/blob/main/verify/README.md#private-and-internal-actions
+> See [private and internal actions](https://github.com/github/gh-actions-lock/blob/main/verify/README.md#private-and-internal-actions).
 
 Runs [github/gh-actions-lock@verify](https://github.com/github/gh-actions-lock/tree/main/verify)
 

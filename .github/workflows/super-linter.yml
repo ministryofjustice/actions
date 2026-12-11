@@ -39,5 +39,5 @@ jobs:
         uses: super-linter/super-linter/slim@v9.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VALIDATE_GITHUB_ACTIONS_ZIZMOR: false # Zizmor has a dedicated workflow see docs/workflows/zizmor/README.md
           VALIDATE_TRIVY: false # Disabling Trivy as it's not permitted at MOJ
-          VALIDATE_ZIZMOR: false # Zizmor has a dedicated workflowm see docs/workflows/zizmor/README.md
