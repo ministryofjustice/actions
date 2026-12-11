@@ -40,3 +40,4 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VALIDATE_TRIVY: false # Disabling Trivy as it's not permitted at MOJ
+          VALIDATE_ZIZMOR: false # Zizmor has a dedicated workflowm see docs/workflows/zizmor/README.md
