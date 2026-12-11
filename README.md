@@ -6,7 +6,6 @@
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ministryofjustice/actions)
 
-
 This repository contains reusable GitHub Actions resources.
 
 ## Reusable Actions
