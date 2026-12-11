@@ -1,0 +1,16 @@
+---
+name: GitHub Actions Lockfile Verification
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  github-actions-lockfile-verification:
+    name: GitHub Actions Lockfile Verification
+    permissions:
+      contents: read
+    uses: $/.github/workflows/github-actions-lockfile-verification.yml

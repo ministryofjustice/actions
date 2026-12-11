@@ -3,7 +3,9 @@
   "image": "ghcr.io/ministryofjustice/devcontainer-base:latest",
   "features": {
     "ghcr.io/devcontainers/features/copilot-cli:1": {},
-    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {
+      "extensions": "github/gh-actions-lock"
+    },
     "ghcr.io/ministryofjustice/devcontainer-feature/apm:1": {},
     "ghcr.io/ministryofjustice/devcontainer-feature/astral:1": {}
   },
