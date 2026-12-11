@@ -1,0 +1,22 @@
+---
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  github-actions-lockfile-verification:
+    name: GitHub Actions Lockfile Verification
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        id: checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify
+        id: verify
+        uses: github/gh-actions-lock@verify/v0.5.1

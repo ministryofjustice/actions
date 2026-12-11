@@ -2,6 +2,10 @@
 
 [![Ministry of Justice Repository Compliance Badge](https://github-community.service.justice.gov.uk/repository-standards/api/actions/badge)](https://github-community.service.justice.gov.uk/repository-standards/actions)
 
+[![Open in Dev Container](https://raw.githubusercontent.com/ministryofjustice/.devcontainer/refs/heads/main/contrib/badge.svg)](https://vscode.dev/redirect?url=vscode://ms-vscode-remote.remote-containers/cloneInVolume?url=https://github.com/ministryofjustice/actions)
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ministryofjustice/actions)
+
 This repository contains reusable GitHub Actions resources.
 
 ## Reusable Actions
@@ -15,9 +19,10 @@ This repository contains reusable GitHub Actions resources.
 
 ## Reusable Workflows
 
-|        Name         |                             Documentation                             |                                                                                                  Managed By                                                                                                   |
-| :-----------------: | :-------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-|      `codeql`       |            See [codeql](./docs/workflows/codeql/README.md)            | [@ministryofjustice/developer-experience](https://github.com/orgs/ministryofjustice/teams/developer-experience) [@ministryofjustice/octo-appsec](https://github.com/orgs/ministryofjustice/teams/octo-appsec) |
-| `dependency-review` | See [dependency-review](./docs/workflows/dependency-review/README.md) | [@ministryofjustice/developer-experience](https://github.com/orgs/ministryofjustice/teams/developer-experience) [@ministryofjustice/octo-appsec](https://github.com/orgs/ministryofjustice/teams/octo-appsec) |
-| `openssf-scorecard` | See [openssf-scorecard](./docs/workflows/openssf-scorecard/README.md) |                                                [@ministryofjustice/developer-experience](https://github.com/orgs/ministryofjustice/teams/developer-experience)                                                |
-|      `zizmor`       |            See [zizmor](./docs/workflows/zizmor/README.md)            | [@ministryofjustice/developer-experience](https://github.com/orgs/ministryofjustice/teams/developer-experience) [@ministryofjustice/octo-appsec](https://github.com/orgs/ministryofjustice/teams/octo-appsec) |
+|                  Name                  |                                                Documentation                                                |                                                                                                  Managed By                                                                                                   |
+| :------------------------------------: | :---------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+|                `codeql`                |                               See [codeql](./docs/workflows/codeql/README.md)                               | [@ministryofjustice/developer-experience](https://github.com/orgs/ministryofjustice/teams/developer-experience) [@ministryofjustice/octo-appsec](https://github.com/orgs/ministryofjustice/teams/octo-appsec) |
+|          `dependency-review`           |                    See [dependency-review](./docs/workflows/dependency-review/README.md)                    | [@ministryofjustice/developer-experience](https://github.com/orgs/ministryofjustice/teams/developer-experience) [@ministryofjustice/octo-appsec](https://github.com/orgs/ministryofjustice/teams/octo-appsec) |
+| `github-actions-lockfile-verification` | See [github-actions-lockfile-verification](./docs/workflows/github-actions-lockfile-verification/README.md) |                                                [@ministryofjustice/developer-experience](https://github.com/orgs/ministryofjustice/teams/developer-experience)                                                |
+|          `openssf-scorecard`           |                    See [openssf-scorecard](./docs/workflows/openssf-scorecard/README.md)                    |                                                [@ministryofjustice/developer-experience](https://github.com/orgs/ministryofjustice/teams/developer-experience)                                                |
+|                `zizmor`                |                               See [zizmor](./docs/workflows/zizmor/README.md)                               | [@ministryofjustice/developer-experience](https://github.com/orgs/ministryofjustice/teams/developer-experience) [@ministryofjustice/octo-appsec](https://github.com/orgs/ministryofjustice/teams/octo-appsec) |
