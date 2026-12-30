@@ -32,6 +32,8 @@ Standard GitHub-hosted runners are only guaranteed 14GB of SSD storage ([source]
 | `remove_usr_share_dotnet`           | `true`  |  `true`  | Remove `/usr/share/dotnet` (479M)            |
 | `remove_usr_share_miniconda`        | `true`  |  `true`  | Remove `/usr/share/miniconda` (737MB)        |
 | `remove_usr_share_swift`            | `true`  |  `true`  | Remove `/usr/share/swift` (2.8GB)            |
+| `remove_docker_images`              | `false` |  `true`  | Runs `docker image prune --all --force` (1GB)|
+| `summary_output_post`               | `true`  |  `true`  | Posts the cleared space to GH Actions summary|
 
 ## Usage
 

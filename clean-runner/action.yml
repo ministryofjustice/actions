@@ -75,6 +75,14 @@ inputs:
     description: Remove /usr/share/swift
     required: true
     default: true
+  remove_docker_images:
+    description: Prunes unused Docker images
+    required: true
+    default: false
+  summary_output_post:
+    description: Enables posting the Clean Runner to a GitHub action summary_output
+    required: true
+    default: true
 
 outputs: {}
 
@@ -103,6 +111,8 @@ runs:
         REMOVE_USR_SHARE_DOTNET: ${{ inputs.remove_usr_share_dotnet }}
         REMOVE_USR_SHARE_MINICONDA: ${{ inputs.remove_usr_share_miniconda }}
         REMOVE_USR_SHARE_SWIFT: ${{ inputs.remove_usr_share_swift }}
+        REMOVE_DOCKER_IMAGES: ${{ inputs.remove_docker_images }}
+        SUMMARY_OUTPUT_POST: ${{ inputs.summary_output_post }}
       run: |
         if [[ "${CONFIRM}" == "true" ]]; then
           echo "Confirmed"
@@ -232,6 +242,13 @@ runs:
           echo "Not removing /usr/share/swift, to remove set 'remove_usr_share_swift: true'"
         fi
 
+        if [[ "${REMOVE_DOCKER_IMAGES}" == "true" ]]; then
+          echo "Running docker image prune --all --force"
+          sudo docker image prune --all --force 1> /dev/null
+        else
+          echo "Not pruning unused Docker images, to remove set 'remove_docker_images: true'"
+        fi
+
         availableAfter=$(df --output=avail --block-size=1 / | tail --lines=1)
 
         totalFreed=$((availableAfter - availableBefore))
@@ -240,7 +257,9 @@ runs:
         totalFreedGiB=$(awk -v bytes="${totalFreed}" 'BEGIN { printf "%.1f", bytes / 1073741824 }')
         echo "Total freed space: ${totalFreedGiB}GiB"
 
-        echo "### Clean Runner Summary" >>"${GITHUB_STEP_SUMMARY}"
-        echo "Before cleanup: ${availableBeforeGiB}GiB" >>"${GITHUB_STEP_SUMMARY}"
-        echo "After cleanup: ${availableAfterGiB}GiB" >>"${GITHUB_STEP_SUMMARY}"
-        echo "Total freed: ${totalFreedGiB}GiB" >>"${GITHUB_STEP_SUMMARY}"
+        if [[ "${SUMMARY_OUTPUT_POST}" == "true" ]]; then
+          echo "### Clean Runner Summary" >>"${GITHUB_STEP_SUMMARY}"
+          echo "Before cleanup: ${availableBeforeGiB}GiB" >>"${GITHUB_STEP_SUMMARY}"
+          echo "After cleanup: ${availableAfterGiB}GiB" >>"${GITHUB_STEP_SUMMARY}"
+          echo "Total freed: ${totalFreedGiB}GiB" >>"${GITHUB_STEP_SUMMARY}"
+        fi
