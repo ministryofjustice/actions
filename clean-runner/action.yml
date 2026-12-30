@@ -79,6 +79,12 @@ inputs:
     description: Prunes unused Docker images
     required: true
     default: false
+  remove_docker_images_all:
+    description: Remove all unused images, not just dangling ones
+    required: false
+  remove_docker_images_filter:
+    description: Filter which Docker images are being removed
+    required: false
   summary_output_post:
     description: Enables posting the Clean Runner to a GitHub action summary_output
     required: true
@@ -112,6 +118,8 @@ runs:
         REMOVE_USR_SHARE_MINICONDA: ${{ inputs.remove_usr_share_miniconda }}
         REMOVE_USR_SHARE_SWIFT: ${{ inputs.remove_usr_share_swift }}
         REMOVE_DOCKER_IMAGES: ${{ inputs.remove_docker_images }}
+        REMOVE_DOCKER_IMAGES_ALL: ${{ inputs.remove_docker_images_all }}
+        REMOVE_DOCKER_IMAGES_FILTER: ${{ inputs.remove_docker_images_filter }}
         SUMMARY_OUTPUT_POST: ${{ inputs.summary_output_post }}
       run: |
         if [[ "${CONFIRM}" == "true" ]]; then
@@ -243,8 +251,21 @@ runs:
         fi
 
         if [[ "${REMOVE_DOCKER_IMAGES}" == "true" ]]; then
-          echo "Running docker image prune --all --force"
-          sudo docker image prune --all --force 1> /dev/null
+          DOCKER_PRUNE_BASE=(sudo docker image prune --force)
+
+          if [[ "${REMOVE_DOCKER_IMAGES_ALL}" == "true" ]]; then
+            DOCKER_PRUNE_BASE+=(--all)
+          fi
+
+          while IFS= read -r filter; do
+            [[ -n "$filter" ]] && DOCKER_PRUNE_BASE+=(--filter "$filter")
+          done <<< "$REMOVE_DOCKER_IMAGES_FILTER"
+
+          printf 'Running:'
+          printf ' %q' "${DOCKER_PRUNE_BASE[@]}"
+          printf '\n'
+
+          "${DOCKER_PRUNE_BASE[@]}" > /dev/null
         else
           echo "Not pruning unused Docker images, to remove set 'remove_docker_images: true'"
         fi
